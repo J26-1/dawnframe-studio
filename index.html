@@ -17,9 +17,9 @@
     <meta property="og:type" content="website" />
     <meta property="og:image" content="assets/uploads/site-photos/hero.png" />
     <link rel="preload" as="image" href="assets/uploads/site-photos/hero.png" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=20260527-archive3" />
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
-    <script src="script.js" defer></script>
+    <script src="script.js?v=20260527-archive3" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -135,162 +135,223 @@
       </section>
 
       <section id="archive" class="archive" aria-labelledby="archive-title">
-        <div class="archive__intro">
-          <h2 id="archive-title">Archive</h2>
-          <p>
-            A moving index of DawnFrame studies. Hover a title, or scroll the list, and the studio frame changes with it.
-          </p>
-        </div>
-
-        <div class="archive-stage" data-archive>
-          <aside class="archive-preview" aria-hidden="true">
-            <div class="archive-preview__media">
-              <img
-                data-archive-image
-                src="assets/uploads/site-photos/project-current-portfolio.png"
-                alt=""
-              />
+        <div class="archive-explorer" data-archive>
+          <div class="archive-topline">
+            <div>
+              <p>DawnFrame Studio</p>
+              <h2 id="archive-title">Archive</h2>
             </div>
-            <div class="archive-preview__caption">
+            <a class="archive-topline__contact magnetic" href="mailto:kyllyk0116@gmail.com">Email us</a>
+          </div>
+
+          <div class="archive-map" data-archive-map tabindex="0" aria-label="DawnFrame project archive">
+            <div class="archive-focus" aria-live="polite">
               <span data-archive-type>Portfolio</span>
               <strong data-archive-title>Current Portfolio</strong>
-              <em data-archive-meta>Creative portfolio / Malaysia</em>
+              <small data-archive-meta>Live / Malaysia</small>
             </div>
-          </aside>
 
-          <div class="archive-list">
-            <a
-              class="archive-item is-active"
-              href="https://singular-starlight-37b056.netlify.app/"
-              target="_blank"
-              rel="noreferrer"
-              data-image="assets/uploads/site-photos/project-current-portfolio.png"
-              data-type="Portfolio"
-              data-title="Current Portfolio"
-              data-meta="Creative portfolio / Malaysia"
-            >
-              <span>Portfolio</span>
-              <strong>Current Portfolio</strong>
-              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-            </a>
+            <div class="archive-map__track" data-archive-track>
+              <a
+                class="archive-node is-active"
+                href="https://singular-starlight-37b056.netlify.app/"
+                target="_blank"
+                rel="noreferrer"
+                data-archive-node
+                data-type="Portfolio"
+                data-title="Current Portfolio"
+                data-meta="Live / Malaysia"
+                style="--x: 50%; --y: 46%; --w: 13rem; --r: -2deg;"
+              >
+                <img src="assets/uploads/site-photos/project-current-portfolio.png" alt="Current Portfolio website preview" />
+                <span>Current Portfolio</span>
+              </a>
 
-            <a
-              class="archive-item"
-              href="https://j26-1.github.io/morrow-cafe-site/"
-              target="_blank"
-              rel="noreferrer"
-              data-image="assets/uploads/site-photos/project-morrow-cafe.png"
-              data-type="Cafe Website"
-              data-title="Morrow Cafe"
-              data-meta="Hospitality / Malaysia"
-            >
-              <span>Cafe Website</span>
-              <strong>Morrow Cafe</strong>
-              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-            </a>
+              <a
+                class="archive-node"
+                href="https://j26-1.github.io/morrow-cafe-site/"
+                target="_blank"
+                rel="noreferrer"
+                data-archive-node
+                data-type="Cafe Website"
+                data-title="Morrow Cafe"
+                data-meta="Live / Malaysia"
+                style="--x: 22%; --y: 21%; --w: 16rem; --r: 3deg;"
+              >
+                <img src="assets/uploads/site-photos/project-morrow-cafe.png" alt="Morrow Cafe website preview" />
+                <span>Morrow Cafe</span>
+              </a>
 
-            <a
-              class="archive-item"
-              href="https://j26-1.github.io/willow-grain-site/"
-              target="_blank"
-              rel="noreferrer"
-              data-image="assets/uploads/site-photos/project-willow-grain.png"
-              data-type="Food Brand"
-              data-title="Willow & Grain"
-              data-meta="Bakery / Malaysia"
-            >
-              <span>Food Brand</span>
-              <strong>Willow &amp; Grain</strong>
-              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-            </a>
+              <a
+                class="archive-node"
+                href="https://j26-1.github.io/willow-grain-site/"
+                target="_blank"
+                rel="noreferrer"
+                data-archive-node
+                data-type="Food Brand"
+                data-title="Willow &amp; Grain"
+                data-meta="Live / Malaysia"
+                style="--x: 73%; --y: 23%; --w: 14rem; --r: -5deg;"
+              >
+                <img src="assets/uploads/site-photos/project-willow-grain.png" alt="Willow and Grain website preview" />
+                <span>Willow &amp; Grain</span>
+              </a>
 
-            <a
-              class="archive-item"
-              href="https://j26-1.github.io/mesa-cafe-site/"
-              target="_blank"
-              rel="noreferrer"
-              data-image="assets/uploads/site-photos/project-mesa-cafe.png"
-              data-type="Restaurant"
-              data-title="Mesa Cafe"
-              data-meta="Menu-first website / Malaysia"
-            >
-              <span>Restaurant</span>
-              <strong>Mesa Cafe</strong>
-              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-            </a>
+              <a
+                class="archive-node archive-node--wide"
+                href="https://j26-1.github.io/mesa-cafe-site/"
+                target="_blank"
+                rel="noreferrer"
+                data-archive-node
+                data-type="Restaurant"
+                data-title="Mesa Cafe"
+                data-meta="Live / Malaysia"
+                style="--x: 34%; --y: 67%; --w: 18rem; --r: 4deg;"
+              >
+                <img src="assets/uploads/site-photos/project-mesa-cafe.png" alt="Mesa Cafe website preview" />
+                <span>Mesa Cafe</span>
+              </a>
 
-            <a
-              class="archive-item"
-              href="https://j26-1.github.io/mesa2-cafe-site/"
-              target="_blank"
-              rel="noreferrer"
-              data-image="assets/uploads/site-photos/project-mesa-cafe-ii.png"
-              data-type="Cafe Refresh"
-              data-title="Mesa Cafe II"
-              data-meta="Alternate direction / Malaysia"
-            >
-              <span>Cafe Refresh</span>
-              <strong>Mesa Cafe II</strong>
-              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-            </a>
+              <a
+                class="archive-node"
+                href="https://j26-1.github.io/mesa2-cafe-site/"
+                target="_blank"
+                rel="noreferrer"
+                data-archive-node
+                data-type="Cafe Refresh"
+                data-title="Mesa Cafe II"
+                data-meta="Live / Malaysia"
+                style="--x: 63%; --y: 72%; --w: 14rem; --r: -3deg;"
+              >
+                <img src="assets/uploads/site-photos/project-mesa-cafe-ii.png" alt="Mesa Cafe II website preview" />
+                <span>Mesa Cafe II</span>
+              </a>
 
-            <article
-              class="archive-item archive-item--concept"
-              data-image="assets/uploads/site-photos/project-lemongrass-lane.png"
-              data-type="Fresh Concept"
-              data-title="Lemongrass Lane"
-              data-meta="Concept study / Malaysia"
-            >
-              <span>Fresh Concept</span>
-              <strong>Lemongrass Lane</strong>
-            </article>
+              <article
+                class="archive-node archive-node--concept"
+                tabindex="0"
+                data-archive-node
+                data-type="Fresh Concept"
+                data-title="Lemongrass Lane"
+                data-meta="Concept / Malaysia"
+                style="--x: 84%; --y: 52%; --w: 15rem; --r: 2deg;"
+              >
+                <img src="assets/uploads/site-photos/project-lemongrass-lane.png" alt="Lemongrass Lane website concept preview" />
+                <span>Lemongrass Lane</span>
+              </article>
 
-            <a
-              class="archive-item"
-              href="https://j26-1.github.io/ember-bun-site/"
-              target="_blank"
-              rel="noreferrer"
-              data-image="assets/uploads/site-photos/project-ember-bun.png"
-              data-type="Bakery Site"
-              data-title="Ember Bun"
-              data-meta="Bakery / Malaysia"
-            >
-              <span>Bakery Site</span>
-              <strong>Ember Bun</strong>
-              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-            </a>
+              <a
+                class="archive-node"
+                href="https://j26-1.github.io/ember-bun-site/"
+                target="_blank"
+                rel="noreferrer"
+                data-archive-node
+                data-type="Bakery Site"
+                data-title="Ember Bun"
+                data-meta="Live / Malaysia"
+                style="--x: 15%; --y: 79%; --w: 12rem; --r: -4deg;"
+              >
+                <img src="assets/uploads/site-photos/project-ember-bun.png" alt="Ember Bun website preview" />
+                <span>Ember Bun</span>
+              </a>
 
-            <a
-              class="archive-item"
-              href="https://j26-1.github.io/fry-hearth-site/"
-              target="_blank"
-              rel="noreferrer"
-              data-image="assets/uploads/site-photos/project-fry-hearth.png"
-              data-type="Casual Dining"
-              data-title="Fry Hearth"
-              data-meta="Dining website / Malaysia"
-            >
-              <span>Casual Dining</span>
-              <strong>Fry Hearth</strong>
-              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-            </a>
+              <a
+                class="archive-node archive-node--tall"
+                href="https://j26-1.github.io/fry-hearth-site/"
+                target="_blank"
+                rel="noreferrer"
+                data-archive-node
+                data-type="Casual Dining"
+                data-title="Fry Hearth"
+                data-meta="Live / Malaysia"
+                style="--x: 47%; --y: 15%; --w: 12rem; --r: 5deg;"
+              >
+                <img src="assets/uploads/site-photos/project-fry-hearth.png" alt="Fry Hearth website preview" />
+                <span>Fry Hearth</span>
+              </a>
 
-            <a
-              class="archive-item"
-              href="https://j26-1.github.io/urban-root-site/"
-              target="_blank"
-              rel="noreferrer"
-              data-image="assets/uploads/site-photos/project-urban-root.png"
-              data-type="Lifestyle Cafe"
-              data-title="Urban Root"
-              data-meta="Plant-forward cafe / Malaysia"
-            >
-              <span>Lifestyle Cafe</span>
-              <strong>Urban Root</strong>
-              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-            </a>
+              <a
+                class="archive-node"
+                href="https://j26-1.github.io/urban-root-site/"
+                target="_blank"
+                rel="noreferrer"
+                data-archive-node
+                data-type="Lifestyle Cafe"
+                data-title="Urban Root"
+                data-meta="Live / Malaysia"
+                style="--x: 78%; --y: 84%; --w: 15rem; --r: -2deg;"
+              >
+                <img src="assets/uploads/site-photos/project-urban-root.png" alt="Urban Root website preview" />
+                <span>Urban Root</span>
+              </a>
 
-            <!-- Add future archive projects after Urban Root. Put new images in assets/uploads/future-projects/ and duplicate an archive-item block here. -->
+              <!-- Add future archive projects after Urban Root. Put new images in assets/uploads/future-projects/ and duplicate an archive-node block here. -->
+            </div>
+          </div>
+
+          <div class="archive-index" data-archive-index aria-hidden="true">
+            <div class="archive-index__head">
+              <span>Project</span>
+              <span>Type</span>
+              <span>Status</span>
+            </div>
+            <div class="archive-index__list">
+              <a href="https://singular-starlight-37b056.netlify.app/" target="_blank" rel="noreferrer" data-archive-row data-index="0">
+                <strong>Current Portfolio</strong>
+                <span>Portfolio</span>
+                <em>Live</em>
+              </a>
+              <a href="https://j26-1.github.io/morrow-cafe-site/" target="_blank" rel="noreferrer" data-archive-row data-index="1">
+                <strong>Morrow Cafe</strong>
+                <span>Cafe Website</span>
+                <em>Live</em>
+              </a>
+              <a href="https://j26-1.github.io/willow-grain-site/" target="_blank" rel="noreferrer" data-archive-row data-index="2">
+                <strong>Willow &amp; Grain</strong>
+                <span>Food Brand</span>
+                <em>Live</em>
+              </a>
+              <a href="https://j26-1.github.io/mesa-cafe-site/" target="_blank" rel="noreferrer" data-archive-row data-index="3">
+                <strong>Mesa Cafe</strong>
+                <span>Restaurant</span>
+                <em>Live</em>
+              </a>
+              <a href="https://j26-1.github.io/mesa2-cafe-site/" target="_blank" rel="noreferrer" data-archive-row data-index="4">
+                <strong>Mesa Cafe II</strong>
+                <span>Cafe Refresh</span>
+                <em>Live</em>
+              </a>
+              <button type="button" data-archive-row data-index="5">
+                <strong>Lemongrass Lane</strong>
+                <span>Fresh Concept</span>
+                <em>Concept</em>
+              </button>
+              <a href="https://j26-1.github.io/ember-bun-site/" target="_blank" rel="noreferrer" data-archive-row data-index="6">
+                <strong>Ember Bun</strong>
+                <span>Bakery Site</span>
+                <em>Live</em>
+              </a>
+              <a href="https://j26-1.github.io/fry-hearth-site/" target="_blank" rel="noreferrer" data-archive-row data-index="7">
+                <strong>Fry Hearth</strong>
+                <span>Casual Dining</span>
+                <em>Live</em>
+              </a>
+              <a href="https://j26-1.github.io/urban-root-site/" target="_blank" rel="noreferrer" data-archive-row data-index="8">
+                <strong>Urban Root</strong>
+                <span>Lifestyle Cafe</span>
+                <em>Live</em>
+              </a>
+              <!-- Add future archive project rows after Urban Root. Use assets/uploads/future-projects/ for new images and match the data-index to the new archive-node order. -->
+            </div>
+          </div>
+
+          <div class="archive-controls" role="group" aria-label="Archive view">
+            <button class="is-active" type="button" data-archive-mode="map" aria-label="Map view" aria-pressed="true">
+              <i data-lucide="grid-2x2" aria-hidden="true"></i>
+            </button>
+            <button type="button" data-archive-mode="index" aria-label="Index view" aria-pressed="false">
+              <i data-lucide="list" aria-hidden="true"></i>
+            </button>
           </div>
         </div>
       </section>

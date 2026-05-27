@@ -13,9 +13,11 @@ const words = wordField ? [...wordField.querySelectorAll("span")] : [];
 const manifesto = document.querySelector("[data-manifesto]");
 const manifestoLines = manifesto ? [...manifesto.querySelectorAll("h2")] : [];
 const archive = document.querySelector("[data-archive]");
-const archiveItems = archive ? [...archive.querySelectorAll(".archive-item")] : [];
-const archivePreview = archive?.querySelector(".archive-preview");
-const archiveImage = archive?.querySelector("[data-archive-image]");
+const archiveMap = archive?.querySelector("[data-archive-map]");
+const archiveTrack = archive?.querySelector("[data-archive-track]");
+const archiveItems = archive ? [...archive.querySelectorAll("[data-archive-node]")] : [];
+const archiveRows = archive ? [...archive.querySelectorAll("[data-archive-row]")] : [];
+const archiveModeButtons = archive ? [...archive.querySelectorAll("[data-archive-mode]")] : [];
 const archiveType = archive?.querySelector("[data-archive-type]");
 const archiveTitle = archive?.querySelector("[data-archive-title]");
 const archiveMeta = archive?.querySelector("[data-archive-meta]");
@@ -31,6 +33,17 @@ const pointer = {
 let wordTick = 0;
 let particles = [];
 let activeArchiveIndex = 0;
+const archiveMotion = {
+  x: 0,
+  y: 0,
+  targetX: 0,
+  targetY: 0,
+  startX: 0,
+  startY: 0,
+  pointerX: 0,
+  pointerY: 0,
+  isDragging: false,
+};
 
 document.body.classList.add("is-loading");
 
@@ -111,31 +124,178 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 });
 
 archiveItems.forEach((item, index) => {
-  item.addEventListener("pointerenter", () => updateArchivePreview(index));
-  item.addEventListener("focus", () => updateArchivePreview(index));
+  item.addEventListener("pointerenter", () => setArchiveProject(index));
+  item.addEventListener("focus", () => setArchiveProject(index));
 });
 
-function updateArchivePreview(index) {
+archiveRows.forEach((row) => {
+  const index = Number(row.dataset.index || 0);
+  row.addEventListener("pointerenter", () => setArchiveProject(index));
+  row.addEventListener("focus", () => setArchiveProject(index));
+});
+
+archiveModeButtons.forEach((button) => {
+  button.addEventListener("click", () => setArchiveMode(button.dataset.archiveMode || "map"));
+});
+
+archiveMap?.addEventListener("wheel", (event) => {
+  const beforeX = archiveMotion.targetX;
+  const beforeY = archiveMotion.targetY;
+  archiveMotion.targetX -= event.deltaX || event.deltaY * 0.32;
+  archiveMotion.targetY -= event.deltaY;
+  clampArchiveTarget();
+
+  if (archiveMotion.targetX !== beforeX || archiveMotion.targetY !== beforeY) {
+    event.preventDefault();
+  }
+
+  syncReducedArchiveMotion();
+}, { passive: false });
+
+archiveMap?.addEventListener("pointerdown", (event) => {
+  if (event.button !== 0) {
+    return;
+  }
+
+  archiveMotion.isDragging = true;
+  archiveMotion.startX = archiveMotion.targetX;
+  archiveMotion.startY = archiveMotion.targetY;
+  archiveMotion.pointerX = event.clientX;
+  archiveMotion.pointerY = event.clientY;
+  archiveMap.classList.add("is-dragging");
+  archiveMap.setPointerCapture?.(event.pointerId);
+  event.preventDefault();
+});
+
+archiveMap?.addEventListener("pointermove", (event) => {
+  if (!archiveMotion.isDragging) {
+    return;
+  }
+
+  const dx = event.clientX - archiveMotion.pointerX;
+  const dy = event.clientY - archiveMotion.pointerY;
+  archiveMotion.targetX = archiveMotion.startX + dx;
+  archiveMotion.targetY = archiveMotion.startY + dy;
+  clampArchiveTarget();
+  syncReducedArchiveMotion();
+});
+
+archiveMap?.addEventListener("pointerup", endArchiveDrag);
+archiveMap?.addEventListener("pointercancel", endArchiveDrag);
+archiveMap?.addEventListener("lostpointercapture", endArchiveDrag);
+
+function setArchiveProject(index) {
   const item = archiveItems[index];
-  if (!item || index === activeArchiveIndex) {
+  if (!item) {
     return;
   }
 
   activeArchiveIndex = index;
   archiveItems.forEach((entry, entryIndex) => entry.classList.toggle("is-active", entryIndex === index));
+  archiveRows.forEach((row) => row.classList.toggle("is-active", Number(row.dataset.index || 0) === index));
 
-  if (!archiveImage || !archiveTitle || !archiveType || !archiveMeta) {
+  if (archiveTitle) {
+    archiveTitle.textContent = item.dataset.title || "";
+  }
+
+  if (archiveType) {
+    archiveType.textContent = item.dataset.type || "";
+  }
+
+  if (archiveMeta) {
+    archiveMeta.textContent = item.dataset.meta || "";
+  }
+}
+
+function setArchiveMode(mode) {
+  const showIndex = mode === "index";
+  archive?.classList.toggle("is-index-mode", showIndex);
+  archiveModeButtons.forEach((button) => {
+    const isActive = button.dataset.archiveMode === mode;
+    button.classList.toggle("is-active", isActive);
+    button.setAttribute("aria-pressed", String(isActive));
+  });
+
+  const archiveIndex = archive?.querySelector("[data-archive-index]");
+  archiveIndex?.setAttribute("aria-hidden", String(!showIndex));
+}
+
+function endArchiveDrag() {
+  archiveMotion.isDragging = false;
+  archiveMap?.classList.remove("is-dragging");
+}
+
+function clampArchiveTarget() {
+  if (!archiveMap || !archiveTrack) {
     return;
   }
 
-  archivePreview?.classList.add("is-switching");
-  window.setTimeout(() => {
-    archiveImage.src = item.dataset.image || archiveImage.src;
-    archiveType.textContent = item.dataset.type || "";
-    archiveTitle.textContent = item.dataset.title || item.querySelector("strong")?.textContent || "";
-    archiveMeta.textContent = item.dataset.meta || "";
-    archivePreview?.classList.remove("is-switching");
-  }, 140);
+  const mapRect = archiveMap.getBoundingClientRect();
+  const maxX = Math.max(120, (archiveTrack.offsetWidth - mapRect.width) / 2);
+  const maxY = Math.max(120, (archiveTrack.offsetHeight - mapRect.height) / 2);
+  archiveMotion.targetX = Math.max(-maxX, Math.min(maxX, archiveMotion.targetX));
+  archiveMotion.targetY = Math.max(-maxY, Math.min(maxY, archiveMotion.targetY));
+}
+
+function renderArchiveTrack() {
+  if (!archive) {
+    return;
+  }
+
+  archive.style.setProperty("--archive-x", `${archiveMotion.x.toFixed(2)}px`);
+  archive.style.setProperty("--archive-y", `${archiveMotion.y.toFixed(2)}px`);
+}
+
+function syncReducedArchiveMotion() {
+  if (!prefersReducedMotion) {
+    return;
+  }
+
+  archiveMotion.x = archiveMotion.targetX;
+  archiveMotion.y = archiveMotion.targetY;
+  renderArchiveTrack();
+  updateArchiveFromViewport();
+}
+
+function updateArchiveFromViewport() {
+  if (!archiveMap || !archiveItems.length || archive?.classList.contains("is-index-mode")) {
+    return;
+  }
+
+  const mapRect = archiveMap.getBoundingClientRect();
+  if (mapRect.bottom < 0 || mapRect.top > window.innerHeight) {
+    return;
+  }
+
+  const centerX = mapRect.left + mapRect.width / 2;
+  const centerY = mapRect.top + mapRect.height / 2;
+  let closestIndex = activeArchiveIndex;
+  let closestDistance = Number.POSITIVE_INFINITY;
+
+  archiveItems.forEach((item, index) => {
+    const rect = item.getBoundingClientRect();
+    const visible =
+      rect.right > 0 &&
+      rect.left < window.innerWidth &&
+      rect.bottom > 0 &&
+      rect.top < window.innerHeight;
+
+    if (!visible) {
+      return;
+    }
+
+    const itemX = rect.left + rect.width / 2;
+    const itemY = rect.top + rect.height / 2;
+    const distance = Math.hypot(itemX - centerX, itemY - centerY);
+    if (distance < closestDistance) {
+      closestDistance = distance;
+      closestIndex = index;
+    }
+  });
+
+  if (closestIndex !== activeArchiveIndex) {
+    setArchiveProject(closestIndex);
+  }
 }
 
 function animateCursor() {
@@ -278,38 +438,21 @@ function animateScrollEffects() {
     item.style.transform = `translateY(${scrollY * speed}px)`;
   });
 
-  animateArchive();
+  animateArchiveExplorer();
 
   animateWords();
   animateManifesto();
 }
 
-function animateArchive() {
-  if (!archiveItems.length) {
+function animateArchiveExplorer() {
+  if (!archive) {
     return;
   }
 
-  let closestIndex = activeArchiveIndex;
-  let closestDistance = Number.POSITIVE_INFINITY;
-
-  archiveItems.forEach((item, index) => {
-    const rect = item.getBoundingClientRect();
-    const center = rect.top + rect.height / 2;
-    const distance = Math.abs(center - window.innerHeight / 2);
-    const direction = index % 2 === 0 ? -1 : 1;
-    const progress = (center - window.innerHeight / 2) / window.innerHeight;
-    const x = window.innerWidth > 640 ? Math.max(-40, Math.min(40, progress * direction * 80)) : 0;
-    item.style.transform = `translateX(${x}px)`;
-
-    if (distance < closestDistance && rect.bottom > 80 && rect.top < window.innerHeight - 80) {
-      closestDistance = distance;
-      closestIndex = index;
-    }
-  });
-
-  if (closestIndex !== activeArchiveIndex && closestDistance < window.innerHeight * 0.42) {
-    updateArchivePreview(closestIndex);
-  }
+  archiveMotion.x += (archiveMotion.targetX - archiveMotion.x) * 0.12;
+  archiveMotion.y += (archiveMotion.targetY - archiveMotion.y) * 0.12;
+  renderArchiveTrack();
+  updateArchiveFromViewport();
 }
 
 function animateMagnetic() {
@@ -342,8 +485,13 @@ function rafLoop() {
   window.requestAnimationFrame(rafLoop);
 }
 
-window.addEventListener("resize", resizeCanvas);
+window.addEventListener("resize", () => {
+  resizeCanvas();
+  clampArchiveTarget();
+});
 resizeCanvas();
+setArchiveProject(0);
+renderArchiveTrack();
 
 if (!prefersReducedMotion) {
   animateCursor();
