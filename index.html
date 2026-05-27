@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DawnFrame Studio | Website Design Creation in Malaysia</title>
+    <meta
+      name="description"
+      content="DawnFrame Studio is a Malaysia-based website design studio creating fresh portfolio, cafe, and service websites with original visual direction, motion, and launch support."
+    />
+    <meta name="theme-color" content="#dcd8c0" />
+    <meta property="og:title" content="DawnFrame Studio" />
+    <meta
+      property="og:description"
+      content="Website design creation for cafes, service brands, and founders in Malaysia."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/uploads/site-photos/hero.png" />
+    <link rel="preload" as="image" href="assets/uploads/site-photos/hero.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <div class="noise" aria-hidden="true"></div>
+    <canvas class="kinetic-canvas" data-kinetic-canvas aria-hidden="true"></canvas>
+    <div class="transition-grid" data-transition-grid aria-hidden="true"></div>
+
+    <div class="loader" data-loader>
+      <div class="loader__word" aria-hidden="true">DawnFrame</div>
+      <div class="loader__line">
+        <span>DawnFrame Studio</span>
+        <strong data-loader-count>00</strong>
+      </div>
+      <div class="loader__bar"><span data-loader-fill></span></div>
+    </div>
+
+    <div class="cursor" aria-hidden="true">
+      <span class="cursor__dot"></span>
+      <span class="cursor__ring"></span>
+    </div>
+
+    <header class="site-header" data-header>
+      <a class="brand-mark" href="#home" aria-label="DawnFrame Studio">
+        <img class="brand-mark__logo" src="assets/uploads/brand-logo/dawnframe-logo.svg" alt="DawnFrame Studio logo" />
+        <span class="brand-mark__text">DawnFrame<span>Studio</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#manifesto">Manifesto</a>
+        <a href="#archive">Archive</a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section id="home" class="home-interface" aria-labelledby="hero-title">
+        <div class="hero">
+          <div class="hero__image-frame" aria-hidden="true">
+            <img src="assets/uploads/site-photos/hero.png" alt="" />
+          </div>
+
+          <div class="floating-words" data-word-field aria-hidden="true">
+            <span>website</span>
+            <span>creation</span>
+            <span>design</span>
+            <span>motion</span>
+            <span>fresh</span>
+            <span>responsive</span>
+            <span>portfolio</span>
+            <span>cafe</span>
+            <span>launch</span>
+            <span>clarity</span>
+            <span>Malaysia</span>
+            <span>Dawn</span>
+            <span>Frame</span>
+            <span>studio</span>
+            <span>identity</span>
+            <span>contact</span>
+          </div>
+
+          <p class="hero__kicker" data-parallax="0.16">Malaysia</p>
+          <h1 id="hero-title" class="hero__wordmark" data-hero-wordmark>DawnFrame</h1>
+          <p class="hero__studio" data-parallax="-0.1">Studio</p>
+          <a class="hero__email magnetic" href="mailto:kyllyk0116@gmail.com">Email Us</a>
+          <a class="scroll-cue" href="#manifesto" aria-label="Scroll to explore">
+            <span>Scroll to Explore</span>
+            <i data-lucide="arrow-down" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+
+      <section id="manifesto" class="manifesto" aria-label="DawnFrame manifesto">
+        <div class="manifesto__lines" data-manifesto>
+          <h2>Crafting digital first impressions</h2>
+          <h2>from Malaysia</h2>
+          <h2>Where website design becomes</h2>
+          <h2>clarity, rhythm, and trust</h2>
+          <h2>For cafes, portfolios, and brands</h2>
+          <h2>that need to feel alive online</h2>
+          <h2>Original visuals, clean sections,</h2>
+          <h2>responsive pages, thoughtful motion</h2>
+        </div>
+
+        <div class="manifesto-panels">
+          <article class="manifesto-card">
+            <p>About Us</p>
+            <h3>Small studio, sharp frame.</h3>
+            <p>
+              DawnFrame Studio creates original website experiences for founders,
+              cafes, and service brands that want a fresh, polished online presence
+              without losing personality.
+            </p>
+          </article>
+
+          <article class="manifesto-card">
+            <p>Our Service</p>
+            <h3>Website design creation.</h3>
+            <p>
+              Visual direction, responsive interface design, landing pages, portfolio
+              systems, cafe website structure, motion details, copy direction, and
+              launch-ready static builds.
+            </p>
+          </article>
+
+          <article class="manifesto-card">
+            <p>Contact Us</p>
+            <h3>Start your next site.</h3>
+            <p>Based in Malaysia. Collaborate online for a new website, refresh, or launch concept.</p>
+            <a class="manifesto-card__link magnetic" href="mailto:kyllyk0116@gmail.com">kyllyk0116@gmail.com</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="archive" class="archive" aria-labelledby="archive-title">
+        <div class="archive__intro">
+          <h2 id="archive-title">Archive</h2>
+          <p>
+            A moving index of DawnFrame studies. Hover a title, or scroll the list, and the studio frame changes with it.
+          </p>
+        </div>
+
+        <div class="archive-stage" data-archive>
+          <aside class="archive-preview" aria-hidden="true">
+            <div class="archive-preview__media">
+              <img
+                data-archive-image
+                src="assets/uploads/site-photos/project-current-portfolio.png"
+                alt=""
+              />
+            </div>
+            <div class="archive-preview__caption">
+              <span data-archive-type>Portfolio</span>
+              <strong data-archive-title>Current Portfolio</strong>
+              <em data-archive-meta>Creative portfolio / Malaysia</em>
+            </div>
+          </aside>
+
+          <div class="archive-list">
+            <a
+              class="archive-item is-active"
+              href="https://singular-starlight-37b056.netlify.app/"
+              target="_blank"
+              rel="noreferrer"
+              data-image="assets/uploads/site-photos/project-current-portfolio.png"
+              data-type="Portfolio"
+              data-title="Current Portfolio"
+              data-meta="Creative portfolio / Malaysia"
+            >
+              <span>Portfolio</span>
+              <strong>Current Portfolio</strong>
+              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </a>
+
+            <a
+              class="archive-item"
+              href="https://j26-1.github.io/morrow-cafe-site/"
+              target="_blank"
+              rel="noreferrer"
+              data-image="assets/uploads/site-photos/project-morrow-cafe.png"
+              data-type="Cafe Website"
+              data-title="Morrow Cafe"
+              data-meta="Hospitality / Malaysia"
+            >
+              <span>Cafe Website</span>
+              <strong>Morrow Cafe</strong>
+              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </a>
+
+            <a
+              class="archive-item"
+              href="https://j26-1.github.io/willow-grain-site/"
+              target="_blank"
+              rel="noreferrer"
+              data-image="assets/uploads/site-photos/project-willow-grain.png"
+              data-type="Food Brand"
+              data-title="Willow & Grain"
+              data-meta="Bakery / Malaysia"
+            >
+              <span>Food Brand</span>
+              <strong>Willow &amp; Grain</strong>
+              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </a>
+
+            <a
+              class="archive-item"
+              href="https://j26-1.github.io/mesa-cafe-site/"
+              target="_blank"
+              rel="noreferrer"
+              data-image="assets/uploads/site-photos/project-mesa-cafe.png"
+              data-type="Restaurant"
+              data-title="Mesa Cafe"
+              data-meta="Menu-first website / Malaysia"
+            >
+              <span>Restaurant</span>
+              <strong>Mesa Cafe</strong>
+              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </a>
+
+            <a
+              class="archive-item"
+              href="https://j26-1.github.io/mesa2-cafe-site/"
+              target="_blank"
+              rel="noreferrer"
+              data-image="assets/uploads/site-photos/project-mesa-cafe-ii.png"
+              data-type="Cafe Refresh"
+              data-title="Mesa Cafe II"
+              data-meta="Alternate direction / Malaysia"
+            >
+              <span>Cafe Refresh</span>
+              <strong>Mesa Cafe II</strong>
+              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </a>
+
+            <article
+              class="archive-item archive-item--concept"
+              data-image="assets/uploads/site-photos/project-lemongrass-lane.png"
+              data-type="Fresh Concept"
+              data-title="Lemongrass Lane"
+              data-meta="Concept study / Malaysia"
+            >
+              <span>Fresh Concept</span>
+              <strong>Lemongrass Lane</strong>
+            </article>
+
+            <a
+              class="archive-item"
+              href="https://j26-1.github.io/ember-bun-site/"
+              target="_blank"
+              rel="noreferrer"
+              data-image="assets/uploads/site-photos/project-ember-bun.png"
+              data-type="Bakery Site"
+              data-title="Ember Bun"
+              data-meta="Bakery / Malaysia"
+            >
+              <span>Bakery Site</span>
+              <strong>Ember Bun</strong>
+              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </a>
+
+            <a
+              class="archive-item"
+              href="https://j26-1.github.io/fry-hearth-site/"
+              target="_blank"
+              rel="noreferrer"
+              data-image="assets/uploads/site-photos/project-fry-hearth.png"
+              data-type="Casual Dining"
+              data-title="Fry Hearth"
+              data-meta="Dining website / Malaysia"
+            >
+              <span>Casual Dining</span>
+              <strong>Fry Hearth</strong>
+              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </a>
+
+            <a
+              class="archive-item"
+              href="https://j26-1.github.io/urban-root-site/"
+              target="_blank"
+              rel="noreferrer"
+              data-image="assets/uploads/site-photos/project-urban-root.png"
+              data-type="Lifestyle Cafe"
+              data-title="Urban Root"
+              data-meta="Plant-forward cafe / Malaysia"
+            >
+              <span>Lifestyle Cafe</span>
+              <strong>Urban Root</strong>
+              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </a>
+
+            <!-- Add future archive projects after Urban Root. Put new images in assets/uploads/future-projects/ and duplicate an archive-item block here. -->
+          </div>
+        </div>
+      </section>
+
+      <div id="home-collaborate" class="home-collaborate" role="region" aria-labelledby="home-collaborate-title">
+        <div>
+          <p>Let’s Collaborate</p>
+          <h2 id="home-collaborate-title">Bring your next website into frame.</h2>
+        </div>
+        <a class="home-collaborate__email magnetic" href="mailto:kyllyk0116@gmail.com">kyllyk0116@gmail.com</a>
+        <div class="home-collaborate__meta">
+          <span>Malaysia</span>
+          <span>Website design creation</span>
+          <span>Portfolio, cafe, and service websites</span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <a href="#home">DawnFrame Studio</a>
+      <span>Malaysia</span>
+      <span>2026 DawnFrame Studio. All rights reserved.</span>
+    </footer>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "DawnFrame Studio",
+        "email": "mailto:kyllyk0116@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "MY"
+        },
+        "areaServed": "Malaysia",
+        "serviceType": "Website design creation"
+      }
+    </script>
+  </body>
+</html>
